@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: school-sociometry
+    runtime: python
+    plan: 0.5c-512mb
+    buildCommand: pip install -r requirements.txt
+    startCommand: python sociometry.py
+    healthCheckPath: /healthz
+    disk:
+      name: sociometry-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: SOCIOMETRY_DATA_DIR
+        value: /var/data
+      - key: SOCIOMETRY_SESSION_SECRET
+        generateValue: true
+      - key: SOCIOMETRY_COOKIE_SECURE
+        value: "1"
